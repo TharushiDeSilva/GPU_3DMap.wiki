@@ -46,3 +46,46 @@ Since I used Morton code as octreeNode, I have the voxel hierarchy stored in its
 ## Sample maps of different resolutions 
 ![](https://github.com/TharushiDeSilva/GPU_3DMap/blob/essentials/images/resolutional-maps.png?raw=true)
 map resolutions: (a) 5 cm (b) 4 cm (c) 2 cm (d) 1 cm
+
+# How to Use 
+## Install and Build 
+1. Clone the repository to ROS installed system 
+2. Go to project root 
+
+`sudo rosdep install -y --from-paths src --ignore-src --rosdistro kinetic `
+
+`catkin_make_isolated`
+
+## Run
+1. Run turtlebot from Gazebo  
+
+`roslaunch testworld_gazebo testworld.launch `
+
+`roslaunch testworld_gazebo drive_turtlebot.launch `
+
+    or 
+
+Use any robot platform (hw/gazebo) equipped with RGBD sensor which publishes to the ROS topics /camera/depth_registered/points, and /odom  
+    (find the equivalent topics and remap)
+
+2. Execute the map building with traditional Octrees 
+
+* Maps for Humans: 
+ 
+`rosrun map_builder multires_static_node`
+
+* Maps for Robots: 
+        
+`rosrun map_builder multires_raycast_node`
+    (You can evaluate the process with or without CUDA. Refer to CMakeLists.txt for how to)
+
+3. Execute the map building with Morton Code based Octrees
+
+* Maps for Humans: 
+        
+`rosrun map_builder final_static_node`
+
+* Maps for Robots: 
+        
+`rosrun map_builder final_dynamic_node`
+    (You can evaluate the process with or without CUDA. Refer to CMakeLists.txt for how to)
