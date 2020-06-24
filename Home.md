@@ -47,6 +47,9 @@ Since I used Morton code as octreeNode, I have the voxel hierarchy stored in its
 ![](https://github.com/TharushiDeSilva/GPU_3DMap/blob/essentials/images/resolutional-maps.png?raw=true)
 map resolutions: (a) 5 cm (b) 4 cm (c) 2 cm (d) 1 cm
 
+## Dynamic Object Recognition compared with OctoMap
+![](https://github.com/TharushiDeSilva/GPU_3DMap/blob/essentials/images/dynamic_maps.png?raw=true)
+
 # How to Use 
 ## Install and Build 
 1. Clone the repository to ROS installed system 
